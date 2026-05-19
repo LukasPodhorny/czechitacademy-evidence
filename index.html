@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Evidence | Czech IT Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f1117;
+            --bg-secondary: #1a1d27;
+            --bg-tertiary: #252a38;
+            --accent: #00ff88;
+            --accent-dim: rgba(0, 255, 136, 0.15);
+            --accent-hover: #00cc6a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a8b8;
+            --text-muted: #6b7280;
+            --border: #2d3342;
+            --border-hover: #3d4558;
+            --error: #ff4757;
+            --warning: #ffa502;
+            --success: #2ed573;
+
+            /* Category colors */
+            --cat-network: #00d4ff;
+            --cat-plc: #ff6b6b;
+            --cat-sensors: #4ecdc4;
+            --cat-power: #ffe66d;
+            --cat-hvac: #95e1d3;
+            --cat-electro: #f38181;
+            --cat-tools: #aa96da;
+            --cat-other: #fcbad3;
+            --cat-security: #a8e6cf;
+            --cat-audio: #ffd93d;
+            --cat-measuring: #6bcb77;
+            --cat-peripheral: #4d96ff;
+            --cat-pc: #ff9f45;
+            --cat-pc-other: #c9b1ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--accent);
+        }
+
+        .logo-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        /* Search Section */
+        .search-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.75rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .category-select {
+            padding: 0.875rem 2.5rem 0.875rem 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            min-width: 200px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            transition: all 0.2s ease;
+        }
+
+        .category-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .ai-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.25rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .ai-toggle:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .ai-toggle.active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .ai-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .results-count {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .results-count strong {
+            color: var(--accent);
+        }
+
+        .loading-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* AI Status Messages */
+        .ai-status {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ai-status.loading {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        .ai-status.error {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--error);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+        }
+
+        .ai-status.rate-limit {
+            background: rgba(255, 165, 2, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 165, 2, 0.3);
+            flex-wrap: wrap;
+        }
+
+        .retry-button {
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-left: auto;
+        }
+
+        .retry-button:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        .retry-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Error State */
+        .error-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .error-state svg {
+            width: 64px;
+            height: 64px;
+            color: var(--error);
+            margin-bottom: 1rem;
+        }
+
+        .error-state h2 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .items-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .items-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Card */
+        .item-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardFadeIn 0.4s ease backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .item-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .item-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+            border: 1px solid currentColor;
+            background: transparent;
+        }
+
+        .category-badge[data-category="Síťové komponenty"] {
+            color: var(--cat-network);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .category-badge[data-category="PLC a automatizace"] {
+            color: var(--cat-plc);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .category-badge[data-category="Senzory a detektory"] {
+            color: var(--cat-sensors);
+            background: rgba(78, 205, 196, 0.1);
+        }
+
+        .category-badge[data-category="Napájecí zdroje"] {
+            color: var(--cat-power);
+            background: rgba(255, 230, 109, 0.15);
+        }
+
+        .category-badge[data-category="HVAC senzory"] {
+            color: var(--cat-hvac);
+            background: rgba(149, 225, 211, 0.15);
+        }
+
+        .category-badge[data-category="Elektroinstalační materiál"] {
+            color: var(--cat-electro);
+            background: rgba(243, 129, 129, 0.1);
+        }
+
+        .category-badge[data-category="Ruční nářadí"] {
+            color: var(--cat-tools);
+            background: rgba(170, 150, 218, 0.15);
+        }
+
+        .category-badge[data-category="Ostatní"] {
+            color: var(--cat-other);
+            background: rgba(252, 186, 211, 0.15);
+        }
+
+        .category-badge[data-category="Zabezpečovací technika"] {
+            color: var(--cat-security);
+            background: rgba(168, 230, 207, 0.15);
+        }
+
+        .category-badge[data-category="Audio zařízení"] {
+            color: var(--cat-audio);
+            background: rgba(255, 217, 61, 0.15);
+        }
+
+        .category-badge[data-category="Měřicí technika"] {
+            color: var(--cat-measuring);
+            background: rgba(107, 203, 119, 0.15);
+        }
+
+        .category-badge[data-category="Periferní zařízení"] {
+            color: var(--cat-peripheral);
+            background: rgba(77, 150, 255, 0.15);
+        }
+
+        .category-badge[data-category="PC komponenty"] {
+            color: var(--cat-pc);
+            background: rgba(255, 159, 69, 0.15);
+        }
+
+        .category-badge[data-category="PC komponenty/ ostatní"] {
+            color: var(--cat-pc-other);
+            background: rgba(201, 177, 255, 0.15);
+        }
+
+        .item-sku {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .item-quantity {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-primary);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .quantity-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .quantity-unit {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .item-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .item-location svg {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+        }
+
+        .item-note {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .item-note:hover {
+            color: var(--text-primary);
+        }
+
+        .item-note.expanded {
+            -webkit-line-clamp: unset;
+        }
+
+        /* Load More Button */
+        .load-more-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .load-more-button {
+            padding: 0.875rem 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .load-more-button:hover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">IT</div>
+                <div class="logo-text">IT <span>Evidence</span></div>
+            </div>
+
+            <div class="search-section">
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" class="search-input" id="searchInput"
+                            placeholder="Hledat podle názvu, SKU nebo poznámky..." autocomplete="off">
+                    </div>
+
+                    <select class="category-select" id="categorySelect">
+                        <option value="">Všechny kategorie</option>
+                    </select>
+
+                    <button class="ai-toggle" id="aiToggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                        <span>Hledat s AI</span>
+                    </button>
+                </div>
+
+                <div class="status-bar">
+                    <div class="results-count" id="resultsCount">Načítání...</div>
+                    <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+                        <div class="spinner"></div>
+                        <span>Načítání...</span>
+                    </div>
+                </div>
+
+                <div id="aiStatus"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="errorState" class="error-state" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <h2>Nepodařilo se načíst data</h2>
+            <p>Zkontrolujte připojení nebo zkuste obnovit stránku.</p>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <h2>Nic nenalezeno</h2>
+            <p>Zkuste jiný vyhledávací dotaz nebo kategorii.</p>
+        </div>
+
+        <div class="items-grid" id="itemsGrid"></div>
+
+        <div class="load-more-container" id="loadMoreContainer" style="display: none;">
+            <button class="load-more-button" id="loadMoreButton">Načíst další</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 Czech IT Academy — Interní katalog IT majetku</p>
+    </footer>
+
+    <script>
+        // State
+        let allItems = [];
+        let filteredItems = [];
+        let displayedCount = 0;
+        let isAILoading = false;
+        let aiRetryCountdown = 0;
+        let aiRetryInterval = null;
+
+        const ITEMS_PER_PAGE = 20;
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const categorySelect = document.getElementById('categorySelect');
+        const aiToggle = document.getElementById('aiToggle');
+        const resultsCount = document.getElementById('resultsCount');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const aiStatus = document.getElementById('aiStatus');
+        const itemsGrid = document.getElementById('itemsGrid');
+        const errorState = document.getElementById('errorState');
+        const emptyState = document.getElementById('emptyState');
+        const loadMoreContainer = document.getElementById('loadMoreContainer');
+        const loadMoreButton = document.getElementById('loadMoreButton');
+
+        // Debounce utility
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Initialize
+        async function init() {
+            showLoading(true);
+
+            try {
+                const response = await fetch('/api/sheets');
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch data');
+                }
+
+                allItems = await response.json();
+
+                // Populate categories
+                populateCategories();
+
+                // Initial filter
+                filterItems();
+
+                showLoading(false);
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showLoading(false);
+                showError();
+            }
+        }
+
+        // Populate category dropdown
+        function populateCategories() {
+            const categories = [...new Set(allItems
+                .map(item => item['Kategorie'])
+                .filter(cat => cat && cat !== 'null')
+                .sort()
+            )];
+
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categorySelect.appendChild(option);
+            });
+        }
+
+        // Show/hide loading
+        function showLoading(show) {
+            loadingIndicator.style.display = show ? 'flex' : 'none';
+        }
+
+        // Show error state
+        function showError() {
+            errorState.style.display = 'block';
+            itemsGrid.style.display = 'none';
+            loadMoreContainer.style.display = 'none';
+            emptyState.style.display = 'none';
+        }
+
+        // Filter items (classic search)
+        function filterItems() {
+            const query = searchInput.value.toLowerCase().trim();
+            const category = categorySelect.value;
+
+            filteredItems = allItems.filter(item => {
+                // Category filter
+                if (category && item['Kategorie'] !== category) {
+                    return false;
+                }
+
+                // Text search
+                if (query) {
+                    const name = (item['Název'] || '').toLowerCase();
+                    const sku = (item['ID / SKU'] || item['ID'] || item['SKU'] || '').toLowerCase();
+                    const note = (item['Poznámka'] || '').toLowerCase();
+
+                    const matchesQuery = name.includes(query) ||
+                        sku.includes(query) ||
+                        note.includes(query);
+
+                    if (!matchesQuery) return false;
+                }
+
+                return true;
+            });
+
+            displayedCount = 0;
+            renderItems();
+        }
+
+        // AI Search
+        async function performAISearch() {
+            if (isAILoading) return;
+
+            const query = searchInput.value.trim();
+            if (!query) {
+                filterItems();
+                return;
+            }
+
+            isAILoading = true;
+            aiToggle.classList.add('active');
+            showAIStatus('loading', 'AI hledá...');
+
+            try {
+                const response = await fetch('/api/ai-search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query, items: allItems })
+                });
+
+                if (response.status === 429) {
+                    showAIRateLimitError();
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error('AI search failed');
+                }
+
+                const data = await response.json();
+                const indices = data.indices || [];
+
+                // Filter items based on AI results
+                if (indices.length > 0) {
+                    filteredItems = indices
+                        .map(idx => allItems[idx])
+                        .filter(item => item !== undefined);
+                } else {
+                    filteredItems = [];
+                }
+
+                // Apply category filter if selected
+                const category = categorySelect.value;
+                if (category) {
+                    filteredItems = filteredItems.filter(item => item['Kategorie'] === category);
+                }
+
+                displayedCount = 0;
+                renderItems();
+                clearAIStatus();
+            } catch (error) {
+                console.error('AI search error:', error);
+                showAIError();
+            } finally {
+                isAILoading = false;
+                aiToggle.classList.remove('active');
+            }
+        }
+
+        // Show AI status
+        function showAIStatus(type, message) {
+            aiStatus.innerHTML = `<div class="ai-status ${type}">
+        ${type === 'loading' ? '<div class="spinner"></div>' : ''}
+        <span>${message}</span>
+      </div>`;
+        }
+
+        // Show AI rate limit error
+        function showAIRateLimitError() {
+            aiRetryCountdown = 10;
+
+            const updateRetryButton = () => {
+                const button = document.getElementById('retryButton');
+                if (button) {
+                    if (aiRetryCountdown > 0) {
+                        button.disabled = true;
+                        button.textContent = `Zkusit znovu (${aiRetryCountdown}s)`;
+                    } else {
+                        button.disabled = false;
+                        button.textContent = 'Zkusit znovu';
+                    }
+                }
+            };
+
+            aiStatus.innerHTML = `<div class="ai-status rate-limit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>AI vyhledávání je momentálně přetížené. Zkus to znovu za chvíli.</span>
+        <button class="retry-button" id="retryButton" disabled>Zkusit znovu (10s)</button>
+      </div>`;
+
+            document.getElementById('retryButton').addEventListener('click', () => {
+                clearInterval(aiRetryInterval);
+                performAISearch();
+            });
+
+            aiRetryInterval = setInterval(() => {
+                aiRetryCountdown--;
+                updateRetryButton();
+                if (aiRetryCountdown <= 0) {
+                    clearInterval(aiRetryInterval);
+                }
+            }, 1000);
+
+            // Fallback to classic search
+            filterItems();
+        }
+
+        // Show AI error
+        function showAIError() {
+            aiStatus.innerHTML = `<div class="ai-status error">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>Nastala chyba při AI vyhledávání. Zkus to znovu.</span>
+        <button class="retry-button" id="retryButton">Zkusit znovu</button>
+      </div>`;
+
+            document.getElementById('retryButton').addEventListener('click', performAISearch);
+
+            // Fallback to classic search
+            filterItems();
+        }
+
+        // Clear AI status
+        function clearAIStatus() {
+            aiStatus.innerHTML = '';
+            if (aiRetryInterval) {
+                clearInterval(aiRetryInterval);
+                aiRetryInterval = null;
+            }
+        }
+
+        // Render items
+        function renderItems() {
+            const count = filteredItems.length;
+            resultsCount.innerHTML = `Nalezeno: <strong>${count}</strong> ${getPolozekText(count)}`;
+
+            if (count === 0) {
+                itemsGrid.innerHTML = '';
+                emptyState.style.display = 'block';
+                loadMoreContainer.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            errorState.style.display = 'none';
+            itemsGrid.style.display = 'grid';
+
+            const itemsToShow = filteredItems.slice(0, displayedCount + ITEMS_PER_PAGE);
+            const hasMore = itemsToShow.length < filteredItems.length;
+
+            itemsGrid.innerHTML = itemsToShow.map((item, index) => createItemCard(item, index)).join('');
+
+            // Add click handlers for notes
+            document.querySelectorAll('.item-note').forEach(note => {
+                note.addEventListener('click', () => {
+                    note.classList.toggle('expanded');
+                });
+            });
+
+            displayedCount = itemsToShow.length;
+            loadMoreContainer.style.display = hasMore ? 'flex' : 'none';
+        }
+
+        // Create item card HTML
+        function createItemCard(item, index) {
+            const name = item['Název'] || 'Bez názvu';
+            const category = item['Kategorie'] || 'Nezařazeno';
+            const sku = item['ID / SKU'] || item['ID'] || item['SKU'] || '-';
+            const quantity = item['Množství'] || '0';
+            const unit = item['Jednotka'] || 'ks';
+            const location = item['Umístění'];
+            const note = item['Poznámka'];
+
+            return `
+        <article class="item-card" style="animation-delay: ${index * 0.05}s">
+          <div class="card-header">
+            <h3 class="item-name">${escapeHtml(name)}</h3>
+            <span class="category-badge" data-category="${escapeHtml(category)}">${escapeHtml(category)}</span>
+          </div>
+          
+          <div class="item-sku">SKU: ${escapeHtml(sku)}</div>
+          
+          <div class="item-quantity">
+            <span class="quantity-value">${escapeHtml(String(quantity))}</span>
+            <span class="quantity-unit">${escapeHtml(unit)}</span>
+          </div>
+          
+          ${location && location !== 'null' ? `
+            <div class="item-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>${escapeHtml(location)}</span>
+            </div>
+          ` : ''}
+          
+          ${note && note !== 'null' ? `
+            <div class="item-note" title="Klikněte pro rozšíření">${escapeHtml(note)}</div>
+          ` : ''}
+        </article>
+      `;
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            if (!text || text === 'null') return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Get correct Czech word form
+        function getPolozekText(count) {
+            if (count === 1) return 'položka';
+            if (count >= 2 && count <= 4) return 'položky';
+            return 'položek';
+        }
+
+        // Event Listeners
+        const debouncedFilter = debounce(filterItems, 150);
+
+        searchInput.addEventListener('input', () => {
+            clearAIStatus();
+            debouncedFilter();
+        });
+
+        categorySelect.addEventListener('change', () => {
+            clearAIStatus();
+            filterItems();
+        });
+
+        aiToggle.addEventListener('click', () => {
+            if (isAILoading) return;
+
+            const query = searchInput.value.trim();
+            if (!query) {
+                searchInput.focus();
+                return;
+            }
+
+            performAISearch();
+        });
+
+        loadMoreButton.addEventListener('click', () => {
+            renderItems();
+        });
+
+        // Start
+        init();
+    </script>
+</body>
+
+</html>
